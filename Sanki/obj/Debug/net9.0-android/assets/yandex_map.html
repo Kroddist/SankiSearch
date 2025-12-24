@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Яндекс.Карты</title>
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=YANDEX_MAPS_API_KEY&lang=ru_RU"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script>
+        let map;
+        let markers = [];
+        let markerIds = new Set();
+        let markerCoords = new Map();
+        let clusterer;
+        let userLocationMarker = null;
+        let isMapReady = false;
+        function initMap() {
+            ymaps.ready(function () {
+                map = new ymaps.Map("map", {
+                    center: [55.7558, 37.6173],
+                    zoom: 11,
+                    controls: ['zoomControl', 'geolocationControl']
+                });
+                clusterer = new ymaps.Clusterer({
+                    preset: 'islands#blueClusterIcons',
+                    groupByCoordinates: false,
+                    clusterDisableClickZoom: false,
+                    clusterHideIconOnBalloonOpen: false,
+                    geoObjectHideIconOnBalloonOpen: false,
+                    clusterBalloonContentLayout: 'cluster#balloonCarousel',
+                    gridSize: 80
+                });
+                map.geoObjects.add(clusterer);
+                isMapReady = true;
+                if (window.mapReadyCallback) {
+                    window.mapReadyCallback();
+                }
+            });
+        }
+        function getIconByCategory(category) {
+            const cat = (category || '').toLowerCase();
+            if (cat.includes('лыж') || cat.includes('ski')) return 'islands#blueIcon';
+            if (cat.includes('сноуборд') || cat.includes('snowboard')) return 'islands#blueIcon';
+            if (cat.includes('каток') || cat.includes('ice')) return 'islands#blueIcon';
+            return 'islands#blueIcon';
+        }
+        function setCenter(lat, lon, zoom) {
+            if (map && isMapReady) {
+                var targetZoom = zoom || 13;
+                if (targetZoom > 15) {
+                    targetZoom = 15;
+                }
+                map.setCenter([lat, lon], targetZoom);
+            }
+        }
+        function clearMarkers() {
+            if (!isMapReady) return;
+            if (clusterer) {
+                clusterer.removeAll();
+            }
+            markers = [];
+            markerIds.clear();
+            markerCoords.clear();
+            console.log('Все маркеры очищены, множества сброшены');
+        }
+        function addMarker(lat, lon, name, address, id, category, rating, distance) {
+            if (!map || !clusterer || !isMapReady) {
+                console.log('Карта не готова');
+                return;
+            }
+            if (typeof lat !== 'number' || typeof lon !== 'number' || 
+                isNaN(lat) || isNaN(lon)) {
+                console.error('Некорректные координаты:', lat, lon, 'для места:', name);
+                return;
+            }
+            const coordKey = `${lat.toFixed(6)},${lon.toFixed(6)}`;
+            if (markerIds.has(id)) {
+                console.log('Маркер с таким ID уже существует:', name, 'id:', id);
+                return;
+            }
+            if (markerCoords.has(coordKey)) {
+                const existingMarker = markerCoords.get(coordKey);
+                console.log('Маркер с такими координатами уже существует:', existingMarker.name, 'новый:', name);
+                return;
+            }
+            console.log('Добавление маркера:', name, 'координаты:', lat, lon, 'id:', id);
+            const ratingStars = rating ? '⭐'.repeat(Math.floor(rating)) : '';
+            const categoryIcon = category.includes('Skiing') || category.includes('Snowboard') ? '🎿' : 
+                                category.includes('Ice Skating') ? '⛸️' : 
+                                category.includes('Sledding') ? '🛷' : '🏔️';
+            const balloonContent = `
+                <div style="padding: 0; max-width: 320px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <div style="position: relative; height: 120px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px 12px 0 0; overflow: hidden;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3);"></div>
+                        <div style="position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.95); padding: 6px 12px; border-radius: 20px; display: flex; align-items: center; gap: 4px;">
+                            <span style="color: #f59e0b; font-size: 14px;">⭐</span>
+                            <span style="font-weight: bold; font-size: 14px; color: #0f172a;">${rating ? rating.toFixed(1) : '4.5'}</span>
+                        </div>
+                        <div style="position: absolute; bottom: 12px; left: 12px; right: 12px;">
+                            <div style="background: rgba(255,255,255,0.95); padding: 8px 12px; border-radius: 20px; display: inline-block;">
+                                <span style="font-size: 18px; margin-right: 6px;">${categoryIcon}</span>
+                                <span style="font-weight: bold; font-size: 14px; color: #0f172a;">${escapeHtml(category || 'Горнолыжный спорт')}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding: 16px; background: white;">
+                        <h3 style="margin: 0 0 12px 0; font-size: 18px; font-weight: bold; color: #0f172a; line-height: 1.3;">
+                            ${escapeHtml(name)}
+                        </h3>
+                        <div style="margin: 8px 0; padding: 10px; background: #f9fafb; border-radius: 8px; display: flex; align-items: start; gap: 8px;">
+                            <span style="font-size: 16px; color: #6b7280;">📍</span>
+                            <span style="font-size: 13px; color: #4b5563; line-height: 1.4;">
+                                ${escapeHtml(address || 'Адрес не указан')}
+                            </span>
+                        </div>
+                        ${distance ? `
+                        <div style="margin: 8px 0; padding: 10px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 16px; color: #3b82f6;">📏</span>
+                            <span style="font-size: 13px; color: #1e40af; font-weight: 500;">
+                                Расстояние: ${escapeHtml(distance)}
+                            </span>
+                        </div>
+                        ` : ''}
+                        ${rating ? `
+                        <div style="margin: 8px 0; padding: 10px; background: #fffbeb; border-radius: 8px; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 16px; color: #f59e0b;">⭐</span>
+                            <span style="font-size: 13px; color: #92400e; font-weight: 500;">
+                                Рейтинг: ${rating.toFixed(1)} ${ratingStars}
+                            </span>
+                        </div>
+                        ` : ''}
+                        <div style="margin: 12px 0; padding: 12px; background: #f0fdf4; border-radius: 8px; border-left: 3px solid #22c55e;">
+                            <div style="font-size: 12px; color: #166534; font-weight: 500; margin-bottom: 4px;">💡 Быстрая информация</div>
+                            <div style="font-size: 12px; color: #15803d; line-height: 1.5;">
+                                • Оборудованные трассы<br>
+                                • Прокат снаряжения<br>
+                                • Освещение трасс<br>
+                                • Парковка
+                            </div>
+                        </div>
+                        <button onclick="if(window.markerClickedCallback) window.markerClickedCallback(${id})" 
+                                style="background: linear-gradient(135deg, #135bec 0%, #0ea5e9 100%); 
+                                       color: white; 
+                                       border: none; 
+                                       padding: 14px 20px; 
+                                       border-radius: 12px; 
+                                       cursor: pointer; 
+                                       width: 100%; 
+                                       margin-top: 12px;
+                                       font-size: 15px;
+                                       font-weight: bold;
+                                       box-shadow: 0 4px 12px rgba(19, 91, 236, 0.3);
+                                       transition: all 0.2s;
+                                       font-family: inherit;">
+                            📖 Подробнее
+                        </button>
+                    </div>
+                </div>
+            `;
+            const marker = new ymaps.Placemark([lat, lon], {
+                balloonContent: balloonContent,
+                hintContent: name
+            }, {
+                preset: 'islands#blueDotIcon',
+                iconColor: '#135bec'
+            });
+            marker.id = id;
+            marker.events.add('click', function () {
+                marker.balloon.open();
+            });
+            clusterer.add(marker);
+            markers.push(marker);
+            markerIds.add(id);
+            markerCoords.set(coordKey, { id: id, name: name, lat: lat, lon: lon });
+            console.log('Маркер добавлен успешно:', name, 'на координатах:', [lat, lon], 'id:', id);
+            console.log('Всего маркеров:', markers.length, 'уникальных ID:', markerIds.size);
+        }
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        function setUserLocation(lat, lon) {
+            if (!map || !isMapReady) return;
+            if (userLocationMarker) {
+                map.geoObjects.remove(userLocationMarker);
+            }
+            userLocationMarker = new ymaps.Placemark([lat, lon], {
+                hintContent: 'Ваше местоположение'
+            }, {
+                preset: 'islands#blueCircleDotIcon',
+                iconColor: '#135bec'
+            });
+            map.geoObjects.add(userLocationMarker);
+            map.setCenter([lat, lon], 13);
+        }
+        function fitMarkersBounds() {
+            if (!map || !isMapReady || markers.length === 0) return;
+            const bounds = markers.map(function(marker) {
+                return marker.geometry.getCoordinates();
+            });
+            if (bounds.length > 0) {
+                map.setBounds(bounds, {
+                    checkZoomRange: true,
+                    duration: 300,
+                    zoomMargin: 50
+                }).then(function() {
+                    var currentZoom = map.getZoom();
+                    if (currentZoom > 15) {
+                        map.setZoom(15);
+                    }
+                });
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMap);
+        } else {
+            initMap();
+        }
+    </script>
+</body>
+</html>

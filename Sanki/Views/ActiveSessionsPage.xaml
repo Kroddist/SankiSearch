@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sanki.Views.ActiveSessionsPage"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             Title="Активные сессии">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="16,12" BackgroundColor="White">
+            <Button Text="⬅️" 
+                    BackgroundColor="Transparent" 
+                    TextColor="{StaticResource PrimaryText}" 
+                    Clicked="OnBack" />
+            <Label Grid.Column="1" 
+                   Text="Активные сессии" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource PrimaryText}"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="16" Padding="16,24">
+                <Label Text="Управление устройствами" 
+                       FontSize="14" 
+                       TextColor="{StaticResource SecondaryText}" />
+                <Frame CornerRadius="20" HasShadow="True" BackgroundColor="White" Padding="0">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="18">
+                        <Frame WidthRequest="52" HeightRequest="52" CornerRadius="26" BackgroundColor="#dbeafe" HasShadow="False">
+                            <Label Text="📱" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" Margin="14,0,0,0">
+                            <Label Text="Это устройство" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                            <Label Text="Android • TECNO LI6" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            <Label Text="Активна сейчас" FontSize="12" TextColor="#10b981" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <Frame Grid.Column="2" 
+                               BackgroundColor="#d1fae5" 
+                               Padding="10,6" 
+                               CornerRadius="10"
+                               HasShadow="False">
+                            <Label Text="Текущая" 
+                                   FontSize="12" 
+                                   TextColor="#059669" 
+                                   FontAttributes="Bold" />
+                        </Frame>
+                    </Grid>
+                </Frame>
+                <Label Text="Другие устройства" 
+                       FontAttributes="Bold" 
+                       FontSize="16" 
+                       TextColor="{StaticResource PrimaryText}" />
+                <Frame CornerRadius="20" HasShadow="True" BackgroundColor="White" Padding="0">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="18">
+                        <Frame WidthRequest="52" HeightRequest="52" CornerRadius="26" BackgroundColor="#f3f4f6" HasShadow="False">
+                            <Label Text="💻" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" Margin="14,0,0,0">
+                            <Label Text="Windows PC" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                            <Label Text="Windows 11 • Chrome" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            <Label Text="2 часа назад" FontSize="12" TextColor="#9ca3af" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2" 
+                                Text="Выйти" 
+                                TextColor="#ef4444" 
+                                BackgroundColor="Transparent"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                Clicked="OnLogoutDevice" />
+                    </Grid>
+                </Frame>
+                <Frame CornerRadius="20" HasShadow="True" BackgroundColor="White" Padding="0">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="18">
+                        <Frame WidthRequest="52" HeightRequest="52" CornerRadius="26" BackgroundColor="#f3f4f6" HasShadow="False">
+                            <Label Text="📱" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" Margin="14,0,0,0">
+                            <Label Text="iPhone 14" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                            <Label Text="iOS 17 • Safari" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            <Label Text="1 день назад" FontSize="12" TextColor="#9ca3af" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2" 
+                                Text="Выйти" 
+                                TextColor="#ef4444" 
+                                BackgroundColor="Transparent"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                Clicked="OnLogoutDevice" />
+                    </Grid>
+                </Frame>
+                <Frame BackgroundColor="White" 
+                        BorderColor="#fee2e2" 
+                        CornerRadius="20" 
+                        Padding="0"
+                        HasShadow="True"
+                        Margin="0,16,0,0">
+                    <Button Text="Завершить все сессии" 
+                            TextColor="#ef4444" 
+                            BackgroundColor="Transparent" 
+                            CornerRadius="20" 
+                            HeightRequest="52"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            Clicked="OnLogoutAll" />
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

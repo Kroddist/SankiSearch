@@ -1,0 +1,378 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Sanki.Models"
+             x:Class="Sanki.Views.LocationDetailPage"
+             x:DataType="models:LocationModel"
+             BackgroundColor="{StaticResource BackgroundLight}">
+    <ScrollView>
+        <Grid RowDefinitions="360,Auto">
+            <Grid>
+                <Image Source="{Binding ImageUrl}" Aspect="AspectFill" />
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <BoxView Grid.Row="0" Color="#000000" Opacity="0.4" />
+                    <BoxView Grid.Row="1" Color="#80000000" />
+                </Grid>
+                <Grid Padding="16,48,16,12" ColumnDefinitions="Auto,*" VerticalOptions="Start">
+                    <Frame BackgroundColor="#40ffffff" Padding="0" CornerRadius="24" HasShadow="True" WidthRequest="48" HeightRequest="48">
+                        <Button Text="⬅️" BackgroundColor="Transparent" TextColor="White" WidthRequest="48" HeightRequest="48" CornerRadius="24" Clicked="OnBack" FontSize="20" />
+                    </Frame>
+                </Grid>
+                <Grid Padding="20" VerticalOptions="End" RowSpacing="12">
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Name}" FontSize="30" FontAttributes="Bold" TextColor="White" LineBreakMode="TailTruncation" />
+                            <StackLayout Orientation="Horizontal" Spacing="8">
+                                <Label Text="⭐" TextColor="#f59e0b" FontSize="18" />
+                                <Label Text="{Binding Rating, StringFormat='{0:F1}'}" FontAttributes="Bold" FontSize="18" TextColor="White" />
+                                <Label Text="•" TextColor="#e5e7eb" FontSize="18" />
+                                <Label Text="{Binding Category}" TextColor="#e5e7eb" FontSize="15" />
+                            </StackLayout>
+                        </VerticalStackLayout>
+                        <Frame BackgroundColor="#a7f3d0" Padding="12,8" CornerRadius="16" HasShadow="True" BorderColor="#86efac">
+                            <Label Text="{Binding Status}" FontSize="13" FontAttributes="Bold" TextColor="#166534" />
+                        </Frame>
+                    </Grid>
+                    <Frame BackgroundColor="#40ffffff" Padding="12" CornerRadius="16" HasShadow="False">
+                        <StackLayout Orientation="Horizontal" Spacing="8">
+                            <Label Text="📍" TextColor="White" FontSize="18" />
+                            <Label Text="{Binding Address}" TextColor="White" LineBreakMode="WordWrap" FontSize="15" />
+                        </StackLayout>
+                    </Frame>
+                </Grid>
+            </Grid>
+            <VerticalStackLayout Grid.Row="1" Spacing="18" Padding="16" BackgroundColor="{StaticResource BackgroundLight}" >
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="О месте" FontAttributes="Bold" FontSize="22" TextColor="{StaticResource PrimaryText}" />
+                    <Frame CornerRadius="24" Padding="24" BackgroundColor="White" HasShadow="True" BorderColor="#e5e7eb">
+                        <Label Text="{Binding Description}" 
+                               FontSize="16" 
+                               TextColor="{StaticResource SecondaryText}" 
+                               LineBreakMode="WordWrap"
+                               LineHeight="1.6" />
+                    </Frame>
+                </VerticalStackLayout>
+                <Frame CornerRadius="24" Padding="24" BackgroundColor="White" HasShadow="True" BorderColor="#e5e7eb">
+                    <VerticalStackLayout Spacing="20">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                            <Frame WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#fef3c7" BorderColor="#fde68a" HasShadow="False">
+                                <Label Text="🕐" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Label Text="Режим работы" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="{Binding WorkTime}" FontSize="16" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="#e5e7eb" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                            <Frame WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#d1fae5" BorderColor="#a7f3d0" HasShadow="False">
+                                <Label Text="💰" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Label Text="Вход" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="{Binding IsPaid, StringFormat='{0:Платный;Бесплатный}'}" FontSize="16" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="#e5e7eb" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                            <Frame WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#dbeafe" BorderColor="#bfdbfe" HasShadow="False">
+                                <Label Text="🛗" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Label Text="Подъемник" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="{Binding HasLift, StringFormat='{0:Есть;Нет}'}" FontSize="16" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="#e5e7eb" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                            <Frame WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#fef3c7" BorderColor="#fde68a" HasShadow="False">
+                                <Label Text="💡" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Label Text="Освещение" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="{Binding HasLighting, StringFormat='{0:Есть;Нет}'}" FontSize="16" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Описание трасс" FontAttributes="Bold" FontSize="22" TextColor="{StaticResource PrimaryText}" />
+                    <Frame CornerRadius="24" Padding="24" BackgroundColor="White" HasShadow="True" BorderColor="#e5e7eb">
+                        <Label Text="{Binding TrailsDescription}" 
+                               FontSize="16" 
+                               TextColor="{StaticResource SecondaryText}" 
+                               LineBreakMode="WordWrap"
+                               LineHeight="1.7" />
+                    </Frame>
+                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12" Padding="0,8">
+                    <StackLayout HorizontalOptions="Center" Spacing="10">
+                        <Frame WidthRequest="72" HeightRequest="72" CornerRadius="36" BackgroundColor="{StaticResource PrimaryColor}" HasShadow="True" HorizontalOptions="Center" Padding="0" BorderColor="#0ea5e9">
+                            <Label Text="🧭" TextColor="White" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="32" />
+                        </Frame>
+                        <Label Text="Маршрут" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" HorizontalTextAlignment="Center" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRouteTapped" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                    <StackLayout HorizontalOptions="Center" Spacing="10">
+                        <Frame WidthRequest="72" HeightRequest="72" CornerRadius="36" BackgroundColor="#f8fafc" BorderColor="#e5e7eb" HasShadow="True" HorizontalOptions="Center" Padding="0">
+                            <Label Text="📞" TextColor="{StaticResource PrimaryColor}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="32" />
+                        </Frame>
+                        <Label Text="Позвонить" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" HorizontalTextAlignment="Center" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCallTapped" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                    <StackLayout HorizontalOptions="Center" Spacing="10">
+                        <Frame WidthRequest="72" HeightRequest="72" CornerRadius="36" BackgroundColor="#f8fafc" BorderColor="#e5e7eb" HasShadow="True" HorizontalOptions="Center" Padding="0">
+                            <Label Text="🌐" TextColor="{StaticResource PrimaryColor}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="32" />
+                        </Frame>
+                        <Label Text="Сайт" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" HorizontalTextAlignment="Center" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnWebsiteTapped" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                    <StackLayout HorizontalOptions="Center" Spacing="10">
+                        <Frame WidthRequest="72" HeightRequest="72" CornerRadius="36" BackgroundColor="#f8fafc" BorderColor="#e5e7eb" HasShadow="True" HorizontalOptions="Center" Padding="0">
+                            <Label Text="📤" TextColor="{StaticResource PrimaryColor}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="32" />
+                        </Frame>
+                        <Label Text="Отправить" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" HorizontalTextAlignment="Center" />
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnShareTapped" />
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+                </Grid>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Прокат снаряжения" FontAttributes="Bold" FontSize="22" TextColor="{StaticResource PrimaryText}" />
+                    <Frame CornerRadius="24" Padding="24" BackgroundColor="White" HasShadow="True" BorderColor="#e5e7eb">
+                        <VerticalStackLayout Spacing="20">
+                            <Frame CornerRadius="16" 
+                                   Padding="16" 
+                                   BackgroundColor="#eff6ff" 
+                                   BorderColor="#bfdbfe" 
+                                   HasShadow="False">
+                                <VerticalStackLayout Spacing="10">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                        <Frame WidthRequest="48" 
+                                               HeightRequest="48" 
+                                               CornerRadius="24" 
+                                               BackgroundColor="#dbeafe" 
+                                               BorderColor="#93c5fd" 
+                                               HasShadow="False"
+                                               Padding="0">
+                                            <Label Text="⏰" 
+                                                   FontSize="24" 
+                                                   HorizontalTextAlignment="Center" 
+                                                   VerticalTextAlignment="Center" />
+                                        </Frame>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                            <Label Text="Режим работы проката" 
+                                                   FontAttributes="Bold" 
+                                                   FontSize="15" 
+                                                   TextColor="{StaticResource PrimaryText}" />
+                                            <Label Text="09:00 - 21:00 (ежедневно)" 
+                                                   FontSize="14" 
+                                                   TextColor="{StaticResource SecondaryText}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                    <BoxView HeightRequest="1" Color="#bfdbfe" Margin="0,4,0,0" />
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                        <Frame WidthRequest="48" 
+                                               HeightRequest="48" 
+                                               CornerRadius="24" 
+                                               BackgroundColor="#dbeafe" 
+                                               BorderColor="#93c5fd" 
+                                               HasShadow="False"
+                                               Padding="0">
+                                            <Label Text="📋" 
+                                                   FontSize="24" 
+                                                   HorizontalTextAlignment="Center" 
+                                                   VerticalTextAlignment="Center" />
+                                        </Frame>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                            <Label Text="Условия проката" 
+                                                   FontAttributes="Bold" 
+                                                   FontSize="15" 
+                                                   TextColor="{StaticResource PrimaryText}" />
+                                            <Label Text="Требуется документ, удостоверяющий личность. Залог не требуется." 
+                                                   FontSize="13" 
+                                                   TextColor="{StaticResource SecondaryText}" 
+                                                   LineBreakMode="WordWrap" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Frame>
+                            <Label Text="Доступное снаряжение" 
+                                   FontAttributes="Bold" 
+                                   FontSize="18" 
+                                   TextColor="{StaticResource PrimaryText}"
+                                   Margin="0,4,0,0" />
+                            <CollectionView ItemsSource="{Binding Rentals}" SelectionMode="None">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:RentalItem">
+                                        <Frame CornerRadius="16" 
+                                               Padding="16" 
+                                               BackgroundColor="#f9fafb" 
+                                               BorderColor="#e5e7eb" 
+                                               HasShadow="False"
+                                               Margin="0,0,0,12">
+                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                                <Frame WidthRequest="56" 
+                                                       HeightRequest="56" 
+                                                       CornerRadius="28" 
+                                                       BackgroundColor="#f0f9ff" 
+                                                       BorderColor="#bae6fd" 
+                                                       HasShadow="False" 
+                                                       VerticalOptions="Center"
+                                                       Padding="0">
+                                                    <Label Text="{Binding Icon}" 
+                                                           FontSize="28" 
+                                                           HorizontalTextAlignment="Center" 
+                                                           VerticalTextAlignment="Center" />
+                                                </Frame>
+                                                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                                    <Label Text="{Binding Title}" 
+                                                           FontAttributes="Bold" 
+                                                           FontSize="17" 
+                                                           TextColor="{StaticResource PrimaryText}" />
+                                                    <Label Text="{Binding Subtitle}" 
+                                                           FontSize="14" 
+                                                           TextColor="{StaticResource SecondaryText}"
+                                                           LineBreakMode="WordWrap" />
+                                                </VerticalStackLayout>
+                                                <StackLayout Grid.Column="2" 
+                                                             Spacing="4" 
+                                                             HorizontalOptions="End" 
+                                                             VerticalOptions="Center">
+                                                    <Label Text="{Binding Price}" 
+                                                           FontAttributes="Bold" 
+                                                           FontSize="22" 
+                                                           TextColor="{StaticResource PrimaryColor}" 
+                                                           HorizontalTextAlignment="End" />
+                                                    <Label Text="{Binding Unit}" 
+                                                           FontSize="13" 
+                                                           TextColor="{StaticResource SecondaryText}" 
+                                                           HorizontalTextAlignment="End" />
+                                                </StackLayout>
+                                            </Grid>
+                                        </Frame>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                            <Frame CornerRadius="16" 
+                                   Padding="16" 
+                                   BackgroundColor="#fef3c7" 
+                                   BorderColor="#fde68a" 
+                                   HasShadow="False"
+                                   Margin="0,8,0,0">
+                                <VerticalStackLayout Spacing="10">
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="💡" FontSize="18" VerticalTextAlignment="Center" />
+                                        <Label Text="Важная информация" 
+                                               FontAttributes="Bold" 
+                                               FontSize="15" 
+                                               TextColor="#92400e"
+                                               VerticalTextAlignment="Center" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="• Цены могут изменяться. Уточняйте актуальную стоимость на месте." 
+                                           FontSize="13" 
+                                           TextColor="#92400e" 
+                                           LineBreakMode="WordWrap"
+                                           Margin="0,0,0,4" />
+                                    <Label Text="• При аренде на весь день действует скидка 20%." 
+                                           FontSize="13" 
+                                           TextColor="#92400e" 
+                                           LineBreakMode="WordWrap"
+                                           Margin="0,0,0,4" />
+                                    <Label Text="• Все снаряжение проходит регулярную проверку и обслуживание." 
+                                           FontSize="13" 
+                                           TextColor="#92400e" 
+                                           LineBreakMode="WordWrap" />
+                                </VerticalStackLayout>
+                            </Frame>
+                            <Frame CornerRadius="16" 
+                                   Padding="16" 
+                                   BackgroundColor="#ecfdf5" 
+                                   BorderColor="#a7f3d0" 
+                                   HasShadow="False">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Frame WidthRequest="48" 
+                                           HeightRequest="48" 
+                                           CornerRadius="24" 
+                                           BackgroundColor="#d1fae5" 
+                                           BorderColor="#86efac" 
+                                           HasShadow="False"
+                                           Padding="0">
+                                        <Label Text="📞" 
+                                               FontSize="24" 
+                                               HorizontalTextAlignment="Center" 
+                                               VerticalTextAlignment="Center" />
+                                    </Frame>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                        <Label Text="Забронировать заранее" 
+                                               FontAttributes="Bold" 
+                                               FontSize="15" 
+                                               TextColor="#166534" />
+                                        <Label Text="Рекомендуем заранее позвонить для бронирования снаряжения, особенно в выходные дни." 
+                                               FontSize="13" 
+                                               TextColor="#166534" 
+                                               LineBreakMode="WordWrap" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Отзывы" FontAttributes="Bold" FontSize="20" TextColor="{StaticResource PrimaryText}" />
+                        <Button Text="+ Добавить" 
+                                FontSize="15" 
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource PrimaryColor}" 
+                                BackgroundColor="Transparent"
+                                Padding="8,4"
+                                Clicked="OnAddReview" />
+                    </Grid>
+                    <CollectionView ItemsSource="{Binding Reviews}" ItemsLayout="HorizontalList" HeightRequest="200" Margin="0,0,0,6">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:ReviewModel">
+                                <Frame WidthRequest="280" Padding="18" CornerRadius="20" Margin="0,0,16,0" BackgroundColor="White" HasShadow="True" BorderColor="#e5e7eb">
+                                    <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                            <Frame WidthRequest="44" HeightRequest="44" CornerRadius="22" BackgroundColor="#f3f4f6" BorderColor="#e5e7eb" HasShadow="False">
+                                                <Image Source="{Binding Avatar}" Aspect="AspectFill" />
+                                            </Frame>
+                                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                                <Label Text="{Binding Author}" FontAttributes="Bold" FontSize="16" TextColor="{StaticResource PrimaryText}" />
+                                                <Label Text="{Binding TimeAgo}" FontSize="12" TextColor="#9ca3af" />
+                                            </VerticalStackLayout>
+                                            <StackLayout Grid.Column="2" Orientation="Horizontal" Spacing="4" HorizontalOptions="End" VerticalOptions="Center">
+                                                <Label Text="⭐" TextColor="#f59e0b" FontSize="16" />
+                                                <Label Text="{Binding RatingText}" FontAttributes="Bold" FontSize="16" TextColor="{StaticResource PrimaryText}" />
+                                            </StackLayout>
+                                        </Grid>
+                                        <Label Grid.Row="1" 
+                                               Text="{Binding Text}" 
+                                               FontSize="14" 
+                                               TextColor="{StaticResource SecondaryText}" 
+                                               LineBreakMode="WordWrap"
+                                               LineHeight="1.5" />
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Купить ски-пасс" Priority="0" Order="Primary" />
+    </ContentPage.ToolbarItems>
+</ContentPage>

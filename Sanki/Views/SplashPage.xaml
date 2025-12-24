@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sanki.Views.SplashPage"
+             BackgroundColor="{StaticResource BackgroundLight}">
+    <Grid>
+        <Ellipse Fill="#33135bec" WidthRequest="280" HeightRequest="280" HorizontalOptions="End" VerticalOptions="Start" Margin="0,-80,-80,0" />
+        <Ellipse Fill="#223b82f6" WidthRequest="240" HeightRequest="240" HorizontalOptions="Start" VerticalOptions="End" Margin="-60,0,0,-60" />
+        <VerticalStackLayout Spacing="32" Padding="32" HorizontalOptions="Center" VerticalOptions="Center">
+            <Frame Padding="20" CornerRadius="80" BackgroundColor="White" HasShadow="True">
+                <Label Text="🏂" FontSize="64" HorizontalOptions="Center" />
+            </Frame>
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label>
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Winter" FontSize="36" FontAttributes="Bold" TextColor="{StaticResource PrimaryColor}" />
+                            <Span Text="Spot" FontSize="36" FontAttributes="None" TextColor="#0f172a" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Label Text="Track. Discover. Ride." FontSize="14" TextColor="#64748b" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="8" WidthRequest="220" HorizontalOptions="Center">
+                <Label Text="Загрузка ресурсов..." FontSize="12" TextColor="{StaticResource PrimaryColor}" HorizontalTextAlignment="Center" />
+                <Frame HeightRequest="8" Padding="0" CornerRadius="8" BackgroundColor="#e5e7eb" HasShadow="False" BorderColor="Transparent">
+                    <BoxView BackgroundColor="{StaticResource PrimaryColor}" WidthRequest="140" HorizontalOptions="Start" />
+                </Frame>
+            </VerticalStackLayout>
+            <Label Text="v2.4.0 • Winter Season" FontSize="11" TextColor="#94a3b8" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

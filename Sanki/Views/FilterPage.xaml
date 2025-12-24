@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Sanki.ViewModels"
+             xmlns:models="clr-namespace:Sanki.Models"
+             x:Class="Sanki.Views.FilterPage"
+             x:Name="RootPage"
+             x:DataType="viewmodels:FilterViewModel"
+             Title="Фильтры">
+    <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="{StaticResource BackgroundLight}">
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,12,20,20" Spacing="18">
+                <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center" Padding="0,6">
+                    <Button Text="Закрыть" 
+                            Style="{StaticResource GhostButton}" 
+                            Clicked="OnCloseClicked" />
+                    <Label Grid.Column="1" Text="Фильтры" HorizontalOptions="Center" HorizontalTextAlignment="Center" Style="{StaticResource TitleLabel}" />
+                    <Button Grid.Column="2"
+                            Text="Сбросить"
+                            Command="{Binding ResetCommand}"
+                            TextColor="{StaticResource PrimaryColor}"
+                            BackgroundColor="Transparent"
+                            Padding="0"
+                            FontAttributes="Bold"
+                            FontSize="14" />
+                </Grid>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Вид активности" Style="{StaticResource SectionTitleLabel}" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding ActivityOptions}"
+                                Direction="Row"
+                                Wrap="Wrap"
+                                AlignItems="Start">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:FilterOption">
+                                <Border Style="{StaticResource ChipBorder}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnActivityTapped" />
+                                    </Border.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding Icon}" FontSize="16" />
+                                        <Label Text="{Binding Name}" FontSize="14" TextColor="{StaticResource SecondaryText}" />
+                                    </HorizontalStackLayout>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
+                                            <Setter Property="Stroke" Value="{StaticResource PrimaryColor}" />
+                                            <Setter Property="StrokeThickness" Value="0" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Border.Resources>
+                                        <Style TargetType="Label">
+                                            <Setter Property="TextColor" Value="{StaticResource SecondaryText}" />
+                                            <Style.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="TextColor" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Resources>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Сложность трасс" Style="{StaticResource SectionTitleLabel}" />
+                    <Frame Padding="8" CornerRadius="20" BackgroundColor="#f3f4f6" HasShadow="False" BorderColor="#e5e7eb">
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <Button x:Name="BeginnerButton"
+                                    Text="Новичок" 
+                                    BackgroundColor="White" 
+                                    TextColor="{StaticResource PrimaryColor}" 
+                                    CornerRadius="16" 
+                                    HeightRequest="48"
+                                    FontSize="15"
+                                    FontAttributes="Bold"
+                                    Clicked="OnDifficultySelected" />
+                            <Button x:Name="IntermediateButton"
+                                    Grid.Column="1" 
+                                    Text="Любитель" 
+                                    BackgroundColor="Transparent" 
+                                    TextColor="{StaticResource SecondaryText}" 
+                                    CornerRadius="16" 
+                                    HeightRequest="48"
+                                    FontSize="15"
+                                    Clicked="OnDifficultySelected" />
+                            <Button x:Name="ExpertButton"
+                                    Grid.Column="2" 
+                                    Text="Профи" 
+                                    BackgroundColor="Transparent" 
+                                    TextColor="{StaticResource SecondaryText}" 
+                                    CornerRadius="16" 
+                                    HeightRequest="48"
+                                    FontSize="15"
+                                    Clicked="OnDifficultySelected" />
+                        </Grid>
+                    </Frame>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Удаленность" Style="{StaticResource SectionTitleLabel}" />
+                    <Frame CornerRadius="20" Padding="20" BackgroundColor="White" HasShadow="True" BorderColor="#e5e7eb">
+                        <VerticalStackLayout Spacing="16">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                <Frame WidthRequest="48" HeightRequest="48" CornerRadius="24" BackgroundColor="#fef3c7" BorderColor="#fde68a" HasShadow="False">
+                                    <Label Text="📍" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                </Frame>
+                                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                    <Label Text="Максимальное расстояние" FontAttributes="Bold" FontSize="16" TextColor="{StaticResource PrimaryText}" />
+                                    <Label x:Name="DistanceLabel" Text="Без ограничений" FontSize="15" TextColor="{StaticResource SecondaryText}" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="2" 
+                                        Text="Сбросить" 
+                                        TextColor="{StaticResource PrimaryColor}" 
+                                        BackgroundColor="Transparent"
+                                        FontSize="13"
+                                        FontAttributes="Bold"
+                                        Padding="8,4"
+                                        Clicked="OnResetDistance" />
+                            </Grid>
+                            <Slider x:Name="DistanceSlider"
+                                    Minimum="0"
+                                    Maximum="50"
+                                    Value="50"
+                                    ThumbColor="{StaticResource PrimaryColor}"
+                                    MinimumTrackColor="{StaticResource PrimaryColor}"
+                                    MaximumTrackColor="#e5e7eb"
+                                    HeightRequest="40"
+                                    ValueChanged="OnDistanceChanged" />
+                            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                                <Button Text="5 км" 
+                                        CornerRadius="12" 
+                                        BackgroundColor="#f3f4f6" 
+                                        TextColor="{StaticResource SecondaryText}"
+                                        FontSize="13"
+                                        HeightRequest="40"
+                                        Clicked="OnDistanceQuickSelect" />
+                                <Button Grid.Column="1" 
+                                        Text="10 км" 
+                                        CornerRadius="12" 
+                                        BackgroundColor="#f3f4f6" 
+                                        TextColor="{StaticResource SecondaryText}"
+                                        FontSize="13"
+                                        HeightRequest="40"
+                                        Clicked="OnDistanceQuickSelect" />
+                                <Button Grid.Column="2" 
+                                        Text="25 км" 
+                                        CornerRadius="12" 
+                                        BackgroundColor="#f3f4f6" 
+                                        TextColor="{StaticResource SecondaryText}"
+                                        FontSize="13"
+                                        HeightRequest="40"
+                                        Clicked="OnDistanceQuickSelect" />
+                                <Button Grid.Column="3" 
+                                        Text="50+ км" 
+                                        CornerRadius="12" 
+                                        BackgroundColor="#f3f4f6" 
+                                        TextColor="{StaticResource SecondaryText}"
+                                        FontSize="13"
+                                        HeightRequest="40"
+                                        Clicked="OnDistanceQuickSelect" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Удобства" Style="{StaticResource SectionTitleLabel}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding AmenityOptions}" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:AmenityOption">
+                                <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="{Binding Icon}" FontSize="18" />
+                                        <Label Text="{Binding Name}" FontSize="15" TextColor="{StaticResource PrimaryText}" />
+                                    </HorizontalStackLayout>
+                                    <Switch Grid.Column="1"
+                                            IsToggled="{Binding IsEnabled}"
+                                            ThumbColor="{StaticResource PrimaryColor}"
+                                            Toggled="OnAmenityToggled" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+                <BoxView HeightRequest="16" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid Grid.Row="2" Padding="20,10" BackgroundColor="{StaticResource SurfaceLight}" >
+            <Button Text="{Binding ResultText}" 
+                    Style="{StaticResource PrimaryButton}" 
+                    Clicked="OnApplyFilters" />
+        </Grid>
+    </Grid>
+</ContentPage>

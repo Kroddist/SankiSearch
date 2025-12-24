@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sanki.Views.PrivacyPage"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             Title="Конфиденциальность">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="16,12" BackgroundColor="White">
+            <Button Text="⬅️" 
+                    BackgroundColor="Transparent" 
+                    TextColor="{StaticResource PrimaryText}" 
+                    Clicked="OnBack" />
+            <Label Grid.Column="1" 
+                   Text="Конфиденциальность" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource PrimaryText}"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="16" Padding="16,24">
+                <Label Text="Управление данными" 
+                       FontAttributes="Bold" 
+                       FontSize="18" 
+                       TextColor="{StaticResource PrimaryText}" />
+                <Frame CornerRadius="16" HasShadow="True" BackgroundColor="White" Padding="0">
+                    <VerticalStackLayout Spacing="0">
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="14">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPersonalData" />
+                            </Grid.GestureRecognizers>
+                            <Frame WidthRequest="48" HeightRequest="48" CornerRadius="24" BackgroundColor="#fef3c7" HasShadow="False">
+                                <Label Text="👤" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" Margin="12,0,0,0">
+                                <Label Text="Персональные данные" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="Имя, email, телефон" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="➡️" TextColor="#9ca3af" FontSize="18" VerticalTextAlignment="Center" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="#e5e7eb" Margin="18,0" />
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="18">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnChangePassword" />
+                            </Grid.GestureRecognizers>
+                            <Frame WidthRequest="48" HeightRequest="48" CornerRadius="24" BackgroundColor="#dbeafe" HasShadow="False">
+                                <Label Text="🔐" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" Margin="12,0,0,0">
+                                <Label Text="Изменить пароль" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="Обновить пароль для безопасности" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="➡️" TextColor="#9ca3af" FontSize="18" VerticalTextAlignment="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+                <Label Text="Безопасность" 
+                       FontAttributes="Bold" 
+                       FontSize="18" 
+                       TextColor="{StaticResource PrimaryText}" />
+                <Frame CornerRadius="20" HasShadow="True" BackgroundColor="White" Padding="0">
+                    <VerticalStackLayout Spacing="0">
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="18">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnActiveSessions" />
+                            </Grid.GestureRecognizers>
+                            <Frame WidthRequest="48" HeightRequest="48" CornerRadius="24" BackgroundColor="#fee2e2" HasShadow="False">
+                                <Label Text="📱" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" Margin="12,0,0,0">
+                                <Label Text="Активные сессии" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="Управление устройствами" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="➡️" TextColor="#9ca3af" FontSize="18" VerticalTextAlignment="Center" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="#e5e7eb" Margin="18,0" />
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="18">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLogoutAllDevices" />
+                            </Grid.GestureRecognizers>
+                            <Frame WidthRequest="48" HeightRequest="48" CornerRadius="24" BackgroundColor="#fef3c7" HasShadow="False">
+                                <Label Text="🚪" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" Margin="12,0,0,0">
+                                <Label Text="Выйти из всех устройств" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="Завершить все активные сессии" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="➡️" TextColor="#9ca3af" FontSize="18" VerticalTextAlignment="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+                <Label Text="Дополнительно" 
+                       FontAttributes="Bold" 
+                       FontSize="18" 
+                       TextColor="{StaticResource PrimaryText}" />
+                <Frame CornerRadius="20" HasShadow="True" BackgroundColor="White" Padding="0">
+                    <VerticalStackLayout Spacing="0">
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="18">
+                            <Frame WidthRequest="48" HeightRequest="48" CornerRadius="24" BackgroundColor="#e0e7ff" HasShadow="False">
+                                <Label Text="📄" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" Margin="12,0,0,0">
+                                <Label Text="Политика конфиденциальности" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="Как мы используем ваши данные" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="➡️" TextColor="#9ca3af" FontSize="18" VerticalTextAlignment="Center" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="#e5e7eb" Margin="18,0" />
+                        <Grid ColumnDefinitions="Auto,*,Auto" Padding="18">
+                            <Frame WidthRequest="48" HeightRequest="48" CornerRadius="24" BackgroundColor="#e0e7ff" HasShadow="False">
+                                <Label Text="📋" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" Margin="12,0,0,0">
+                                <Label Text="Условия использования" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                                <Label Text="Правила использования сервиса" FontSize="13" TextColor="{StaticResource SecondaryText}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="➡️" TextColor="#9ca3af" FontSize="18" VerticalTextAlignment="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame BackgroundColor="White" 
+                        BorderColor="#fee2e2" 
+                        CornerRadius="20" 
+                        Padding="0"
+                        HasShadow="True"
+                        Margin="0,16,0,0">
+                    <Button Text="Удалить аккаунт" 
+                            TextColor="#ef4444" 
+                            BackgroundColor="Transparent" 
+                            CornerRadius="20" 
+                            HeightRequest="52"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            Clicked="OnDeleteAccount" />
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

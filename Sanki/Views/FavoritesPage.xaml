@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Sanki.Models"
+             x:Class="Sanki.Views.FavoritesPage"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             Title="Избранное">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="16,12" BackgroundColor="White">
+            <Button Text="⬅️" 
+                    BackgroundColor="Transparent" 
+                    TextColor="{StaticResource PrimaryText}" 
+                    Clicked="OnBack" />
+            <Label Grid.Column="1" 
+                   Text="Избранное" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource PrimaryText}"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="16" Padding="16,20">
+                <Label x:Name="EmptyLabel"
+                       Text="У вас пока нет избранных мест ❤️" 
+                       FontSize="18" 
+                       TextColor="{StaticResource SecondaryText}"
+                       HorizontalTextAlignment="Center"
+                       VerticalOptions="Center"
+                       Margin="0,60,0,0"
+                       IsVisible="True" />
+                <CollectionView x:Name="FavoritesCollection"
+                                 ItemsSource="{Binding .}"
+                                 SelectionMode="None"
+                                 IsVisible="False">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:LocationModel">
+                            <Frame Margin="0,0,0,16" 
+                                   CornerRadius="24" 
+                                   Padding="0" 
+                                   BackgroundColor="White"
+                                   HasShadow="True"
+                                   BorderColor="#e5e7eb">
+                                <Grid RowDefinitions="220,Auto">
+                                    <Grid>
+                                        <Image Source="{Binding ImageUrl}" Aspect="AspectFill" />
+                                        <Grid BackgroundColor="#40000000" />
+                                        <Grid Padding="14" VerticalOptions="Start" HorizontalOptions="End">
+                                            <Frame Padding="10,6" CornerRadius="16" BackgroundColor="#f0f9ff" BorderColor="#bae6fd" HasShadow="False" Opacity="0.95">
+                                                <StackLayout Orientation="Horizontal" Spacing="4">
+                                                    <Label Text="⭐" TextColor="#f59e0b" FontSize="18" />
+                                                    <Label Text="{Binding Rating, StringFormat='{0:F1}'}" FontAttributes="Bold" FontSize="16" TextColor="#0f172a" />
+                                                </StackLayout>
+                                            </Frame>
+                                        </Grid>
+                                        <StackLayout Orientation="Horizontal" Spacing="8" Padding="14" VerticalOptions="End">
+                                            <Frame Padding="14,8" CornerRadius="16" BackgroundColor="#80135bec" BorderColor="Transparent" HasShadow="False">
+                                                <Label Text="{Binding FirstTag}" FontSize="13" FontAttributes="Bold" TextColor="White" />
+                                            </Frame>
+                                        </StackLayout>
+                                    </Grid>
+                                    <StackLayout Grid.Row="1" Padding="20" Spacing="12">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="22" TextColor="#0f172a" LineBreakMode="TailTruncation" />
+                                            <Button Grid.Column="1"
+                                                    Text="❤️" 
+                                                    BackgroundColor="Transparent" 
+                                                    TextColor="#ef4444"
+                                                    FontSize="28"
+                                                    WidthRequest="48"
+                                                    HeightRequest="48"
+                                                    Clicked="OnToggleFavorite" />
+                                        </Grid>
+                                        <Label Text="{Binding Address}" FontSize="15" TextColor="#6b7280" LineBreakMode="TailTruncation" />
+                                        <StackLayout Orientation="Horizontal" Spacing="20" Padding="0,6">
+                                            <StackLayout Orientation="Horizontal" Spacing="6">
+                                                <Label Text="📍" FontSize="18" TextColor="#4b5563" />
+                                                <Label Text="{Binding Distance}" FontSize="15" TextColor="#4b5563" FontAttributes="Bold" />
+                                            </StackLayout>
+                                            <StackLayout Orientation="Horizontal" Spacing="6">
+                                                <Label Text="🕐" FontSize="18" TextColor="#4b5563" />
+                                                <Label Text="{Binding WorkTime}" FontSize="15" TextColor="#4b5563" LineBreakMode="TailTruncation" />
+                                            </StackLayout>
+                                        </StackLayout>
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                            <Button Text="🗺️ На карте" 
+                                                    Grid.Column="0"
+                                                    HeightRequest="52" 
+                                                    CornerRadius="18" 
+                                                    BackgroundColor="#f3f4f6" 
+                                                    TextColor="#135bec" 
+                                                    FontSize="15"
+                                                    FontAttributes="Bold"
+                                                    Clicked="OnShowOnMap" />
+                                            <Button Text="Подробнее" 
+                                                    Grid.Column="1"
+                                                    HeightRequest="52" 
+                                                    CornerRadius="18" 
+                                                    BackgroundColor="#135bec" 
+                                                    TextColor="White" 
+                                                    FontSize="15"
+                                                    FontAttributes="Bold"
+                                                    Clicked="OnOpenLocation" />
+                                        </Grid>
+                                    </StackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

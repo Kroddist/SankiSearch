@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Sanki.Models"
+             xmlns:views="clr-namespace:Sanki.Views"
+             x:Class="Sanki.Views.ReviewHistoryPage"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             Title="История отзывов">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="16,12" BackgroundColor="White">
+            <Button Text="⬅️" 
+                    BackgroundColor="Transparent" 
+                    TextColor="{StaticResource PrimaryText}" 
+                    Clicked="OnBack" />
+            <Label Grid.Column="1" 
+                   Text="История отзывов" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource PrimaryText}"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="16" Padding="16,24">
+                <Label x:Name="EmptyLabel"
+                       Text="У вас пока нет отзывов" 
+                       FontSize="16" 
+                       TextColor="{StaticResource SecondaryText}"
+                       HorizontalTextAlignment="Center"
+                       VerticalOptions="Center"
+                       Margin="0,60" />
+                <CollectionView x:Name="ReviewsCollection"
+                                 ItemsSource="{Binding .}"
+                                 SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="views:UserReviewModel">
+                            <Frame Margin="0,0,0,16" 
+                                   CornerRadius="20" 
+                                   Padding="18" 
+                                   BackgroundColor="White"
+                                   HasShadow="True">
+                                    <Grid RowDefinitions="Auto,Auto,Auto">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                        <Frame WidthRequest="52" HeightRequest="52" CornerRadius="26" BackgroundColor="#e5e7eb" HasShadow="False">
+                                            <Image Source="{Binding Avatar}" Aspect="AspectFill" />
+                                        </Frame>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                            <Label Text="{Binding LocationName}" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource PrimaryText}" />
+                                            <Label Text="{Binding Author}" FontSize="14" TextColor="{StaticResource SecondaryText}" />
+                                        </VerticalStackLayout>
+                                        <StackLayout Grid.Column="2" Orientation="Horizontal" Spacing="4" HorizontalOptions="End" VerticalOptions="Start">
+                                            <Label Text="⭐" TextColor="#f59e0b" FontSize="18" />
+                                            <Label Text="{Binding RatingText}" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource PrimaryText}" />
+                                        </StackLayout>
+                                    </Grid>
+                                    <Label Grid.Row="1" 
+                                           Text="{Binding Text}" 
+                                           FontSize="15" 
+                                           TextColor="{StaticResource PrimaryText}" 
+                                           LineBreakMode="WordWrap"
+                                           Margin="0,12,0,0" />
+                                    <Label Grid.Row="2" 
+                                           Text="{Binding TimeAgo}" 
+                                           FontSize="13" 
+                                           TextColor="#9ca3af"
+                                           Margin="0,10,0,0" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

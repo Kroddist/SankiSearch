@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Sanki.ViewModels"
+             xmlns:models="clr-namespace:Sanki.Models"
+             xmlns:converters="clr-namespace:Sanki.Converters"
+             x:Class="Sanki.Views.MainPage"
+             BackgroundColor="#f6f6f8">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:FavoriteColorConverter x:Key="FavoriteColorConverter" />
+            <converters:IsNotEmptyConverter x:Key="IsNotEmptyConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid IsVisible="{Binding IsMapView}">
+            <WebView x:Name="LocationMap"
+                     Source="yandex_map.html" />
+            
+            <Grid VerticalOptions="End" 
+                  HorizontalOptions="End" 
+                  Padding="20,20,20,120"
+                  RowSpacing="12">
+                <Frame x:Name="MapTypeButton"
+                       WidthRequest="56"
+                       HeightRequest="56"
+                       CornerRadius="28"
+                       BackgroundColor="#ffffff"
+                       BorderColor="#e5e7eb"
+                       HasShadow="True"
+                       Opacity="0.95"
+                       Padding="0">
+                    <Button Text="🗺️"
+                            BackgroundColor="Transparent"
+                            TextColor="#135bec"
+                            WidthRequest="56"
+                            HeightRequest="56"
+                            CornerRadius="28"
+                            FontSize="22"
+                            Clicked="OnMapTypeClicked" />
+                </Frame>
+                
+                <Frame x:Name="FitBoundsButton"
+                       Grid.Row="1"
+                       WidthRequest="56"
+                       HeightRequest="56"
+                       CornerRadius="28"
+                       BackgroundColor="#ffffff"
+                       BorderColor="#e5e7eb"
+                       HasShadow="True"
+                       Opacity="0.95"
+                       Padding="0">
+                    <Button Text="📍"
+                            BackgroundColor="Transparent"
+                            TextColor="#135bec"
+                            WidthRequest="56"
+                            HeightRequest="56"
+                            CornerRadius="28"
+                            FontSize="22"
+                            Clicked="OnFitBoundsClicked" />
+                </Frame>
+            </Grid>
+        </Grid>
+        
+        <Grid IsVisible="{Binding IsListView}">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#f0f9ff" Offset="0.0" />
+                    <GradientStop Color="#e0f2fe" Offset="0.5" />
+                    <GradientStop Color="#f6f6f8" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+        </Grid>
+
+        <Grid Padding="20,60,20,20" RowSpacing="16" VerticalOptions="Start" InputTransparent="False">
+            <Frame HeightRequest="60" 
+                   BackgroundColor="#ffffff" 
+                   Padding="0" 
+                   CornerRadius="30" 
+                   Opacity="0.98" 
+                   HasShadow="True"
+                   BorderColor="#e5e7eb">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="20,0">
+                    <Frame WidthRequest="40" 
+                           HeightRequest="40" 
+                           CornerRadius="20" 
+                           BackgroundColor="#f0f9ff" 
+                           Padding="0"
+                           HasShadow="False">
+                        <Label Text="🔍" 
+                               TextColor="#135bec" 
+                               VerticalTextAlignment="Center" 
+                               HorizontalTextAlignment="Center"
+                               FontSize="20" />
+                    </Frame>
+                    <Entry Grid.Column="1" 
+                           x:Name="SearchEntry"
+                           Placeholder="Поиск мест..." 
+                           BackgroundColor="Transparent" 
+                           TextColor="#111827" 
+                           PlaceholderColor="#9ca3af"
+                           Text="{Binding SearchText}"
+                           FontSize="16"
+                           Completed="OnSearchCompleted"
+                           TextChanged="OnSearchTextChanged" />
+                    <Frame Grid.Column="2"
+                           WidthRequest="44" 
+                           HeightRequest="44" 
+                           CornerRadius="22" 
+                           BackgroundColor="#f0f9ff" 
+                           Padding="0"
+                           HasShadow="False">
+                        <Button Text="⚙️"
+                                BackgroundColor="Transparent"
+                                TextColor="#135bec"
+                                FontSize="20"
+                                WidthRequest="44"
+                                HeightRequest="44"
+                                CornerRadius="22"
+                                Clicked="OnFilterClicked" />
+                    </Frame>
+                </Grid>
+            </Frame>
+
+            <Frame Grid.Row="1" 
+                   Padding="4" 
+                   BackgroundColor="#f3f4f6" 
+                   CornerRadius="30" 
+                   Opacity="0.98" 
+                   HasShadow="True"
+                   BorderColor="#e5e7eb">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                    <Button x:Name="MapButton"
+                            Text="🗺️ Карта"
+                            CornerRadius="26"
+                            TextColor="#6b7280"
+                            BackgroundColor="Transparent"
+                            FontSize="15"
+                            FontAttributes="None"
+                            HeightRequest="52"
+                            Clicked="OnToggleView" />
+                    <Button x:Name="ListButton"
+                            Grid.Column="1"
+                            Text="📋 Список"
+                            CornerRadius="26"
+                            TextColor="White"
+                            BackgroundColor="#135bec"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HeightRequest="52"
+                            Clicked="OnToggleView" />
+                </Grid>
+            </Frame>
+        </Grid>
+
+        <ScrollView IsVisible="{Binding IsListView}"
+                    Padding="0,180,0,100"
+                    VerticalOptions="FillAndExpand">
+            <CollectionView ItemsSource="{Binding Locations}"
+                           SelectionMode="None"
+                           Margin="16,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:LocationModel">
+                        <Frame Margin="0,0,0,16" 
+                               CornerRadius="24" 
+                               Padding="0" 
+                               BackgroundColor="#ffffff" 
+                               HasShadow="True" 
+                               BorderColor="#e5e7eb">
+                            <Grid RowDefinitions="200,Auto">
+                                <Grid>
+                                    <Image Source="{Binding ImageUrl}" 
+                                           Aspect="AspectFill" 
+                                           HeightRequest="200" />
+                                    
+                                    <BoxView>
+                                        <BoxView.Background>
+                                            <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                                                <GradientStop Color="#80000000" Offset="0.0" />
+                                                <GradientStop Color="#00000000" Offset="0.6" />
+                                            </LinearGradientBrush>
+                                        </BoxView.Background>
+                                    </BoxView>
+                                    
+                                    <Grid Padding="16,16" RowDefinitions="Auto,Auto" RowSpacing="12">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                            <Frame Padding="12,7" 
+                                                   CornerRadius="16" 
+                                                   BackgroundColor="#10b981" 
+                                                   HasShadow="True" 
+                                                   Opacity="0.95"
+                                                   HorizontalOptions="Start"
+                                                   VerticalOptions="Start">
+                                                <Label Text="{Binding Status}" 
+                                                       FontSize="12" 
+                                                       FontAttributes="Bold" 
+                                                       TextColor="White"
+                                                       Margin="0,0,0,0" />
+                                            </Frame>
+                                            
+                                            <BoxView Grid.Column="1" Color="Transparent" />
+                                            
+                                            <Frame Grid.Column="2" 
+                                                   Padding="12,7" 
+                                                   CornerRadius="16" 
+                                                   BackgroundColor="#ffffff" 
+                                                   HasShadow="True" 
+                                                   Opacity="0.95"
+                                                   HorizontalOptions="End"
+                                                   VerticalOptions="Start">
+                                                <StackLayout Orientation="Horizontal" Spacing="5">
+                                                    <Label Text="⭐" 
+                                                           TextColor="#f59e0b" 
+                                                           FontSize="16" 
+                                                           VerticalOptions="Center"
+                                                           Margin="0,0,0,0" />
+                                                    <Label Text="{Binding Rating, StringFormat='{0:F1}'}" 
+                                                           FontAttributes="Bold" 
+                                                           FontSize="14" 
+                                                           TextColor="#111827"
+                                                           VerticalOptions="Center"
+                                                           Margin="0,0,0,0" />
+                                                </StackLayout>
+                                            </Frame>
+                                        </Grid>
+                                        
+                                        <StackLayout Grid.Row="1" 
+                                                    Orientation="Horizontal" 
+                                                    Spacing="10" 
+                                                    VerticalOptions="End"
+                                                    Padding="0,0,0,16">
+                                            <Frame Padding="12,7" 
+                                                   CornerRadius="16" 
+                                                   BackgroundColor="#135bec" 
+                                                   HasShadow="True" 
+                                                   Opacity="0.95"
+                                                   HorizontalOptions="Start">
+                                                <StackLayout Orientation="Horizontal" Spacing="6">
+                                                    <Label Text="🎿" 
+                                                           FontSize="14" 
+                                                           VerticalOptions="Center"
+                                                           Margin="0,0,0,0" />
+                                                    <Label Text="{Binding FirstTag}" 
+                                                           FontSize="12" 
+                                                           FontAttributes="Bold" 
+                                                           TextColor="White"
+                                                           VerticalOptions="Center"
+                                                           Margin="0,0,0,0" />
+                                                </StackLayout>
+                                            </Frame>
+                                            <Frame Padding="12,7" 
+                                                   CornerRadius="16" 
+                                                   BackgroundColor="#ffffff" 
+                                                   HasShadow="True" 
+                                                   Opacity="0.95"
+                                                   HorizontalOptions="Start">
+                                                <StackLayout Orientation="Horizontal" Spacing="6">
+                                                    <Label Text="📍" 
+                                                           FontSize="14" 
+                                                           VerticalOptions="Center"
+                                                           Margin="0,0,0,0" />
+                                                    <Label Text="{Binding Distance}" 
+                                                           FontSize="12" 
+                                                           FontAttributes="Bold" 
+                                                           TextColor="#374151"
+                                                           VerticalOptions="Center"
+                                                           Margin="0,0,0,0" />
+                                                </StackLayout>
+                                            </Frame>
+                                        </StackLayout>
+                                    </Grid>
+                                </Grid>
+
+                                <StackLayout Grid.Row="1" 
+                                            Padding="20,20" 
+                                            Spacing="18" 
+                                            BackgroundColor="White">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                                        <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" 
+                                                   FontAttributes="Bold" 
+                                                   FontSize="21" 
+                                                   TextColor="#111827" 
+                                                   LineBreakMode="WordWrap"
+                                                   MaxLines="2"
+                                                   Margin="0,0,0,0" />
+                                            <StackLayout Orientation="Horizontal" Spacing="6" Margin="0,0,0,0">
+                                                <Label Text="📍" 
+                                                       FontSize="13" 
+                                                       TextColor="#6b7280" 
+                                                       VerticalOptions="Center"
+                                                       Margin="0,0,0,0" />
+                                                <Label Text="{Binding Address}" 
+                                                       FontSize="14" 
+                                                       TextColor="#6b7280" 
+                                                       LineBreakMode="WordWrap"
+                                                       MaxLines="2"
+                                                       VerticalOptions="Center" />
+                                            </StackLayout>
+                                        </VerticalStackLayout>
+                                        <Frame Grid.Column="1"
+                                               WidthRequest="48" 
+                                               HeightRequest="48" 
+                                               CornerRadius="24" 
+                                               BackgroundColor="#fef2f2" 
+                                               BorderColor="#fecaca" 
+                                               HasShadow="True"
+                                               Padding="0"
+                                               VerticalOptions="Start"
+                                               HorizontalOptions="End"
+                                               Margin="0,0,0,0">
+                                            <Button x:Name="FavoriteButton"
+                                                    Text="❤️" 
+                                                    BackgroundColor="Transparent" 
+                                                    TextColor="{Binding IsFavorite, Converter={StaticResource FavoriteColorConverter}}"
+                                                    FontSize="24"
+                                                    WidthRequest="48"
+                                                    HeightRequest="48"
+                                                    CornerRadius="24"
+                                                    Clicked="OnToggleFavorite" />
+                                        </Frame>
+                                    </Grid>
+                                    
+                                    <Frame IsVisible="{Binding Description, Converter={StaticResource IsNotEmptyConverter}}"
+                                           CornerRadius="16" 
+                                           Padding="18" 
+                                           BackgroundColor="#f9fafb" 
+                                           BorderColor="#e5e7eb" 
+                                           HasShadow="False"
+                                           Margin="0,0,0,0">
+                                        <Label Text="{Binding Description}" 
+                                               FontSize="14" 
+                                               TextColor="#4b5563" 
+                                               LineBreakMode="WordWrap"
+                                               MaxLines="4"
+                                               LineHeight="1.6" />
+                                    </Frame>
+                                    
+                                    <VerticalStackLayout Spacing="12" Margin="0,0,0,0">
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                            <Frame Grid.Column="0"
+                                                   CornerRadius="16" 
+                                                   Padding="16" 
+                                                   BackgroundColor="#f9fafb" 
+                                                   BorderColor="#e5e7eb" 
+                                                   HasShadow="False">
+                                                <StackLayout Orientation="Horizontal" Spacing="12">
+                                                    <Frame WidthRequest="44" 
+                                                           HeightRequest="44" 
+                                                           CornerRadius="22" 
+                                                           BackgroundColor="#fef3c7" 
+                                                           BorderColor="#fde68a" 
+                                                           HasShadow="False"
+                                                           Padding="0"
+                                                           VerticalOptions="Center">
+                                                        <Label Text="🕐" 
+                                                               FontSize="22" 
+                                                               HorizontalTextAlignment="Center" 
+                                                               VerticalTextAlignment="Center" />
+                                                    </Frame>
+                                                    <VerticalStackLayout Spacing="5" VerticalOptions="Center">
+                                                        <Label Text="Режим работы" 
+                                                               FontSize="11" 
+                                                               TextColor="#9ca3af"
+                                                               Margin="0,0,0,0" />
+                                                        <Label Text="{Binding WorkTime}" 
+                                                               FontSize="14" 
+                                                               FontAttributes="Bold" 
+                                                               TextColor="#111827" 
+                                                               LineBreakMode="WordWrap"
+                                                               MaxLines="2"
+                                                               Margin="0,0,0,0" />
+                                                    </VerticalStackLayout>
+                                                </StackLayout>
+                                            </Frame>
+                                            
+                                            <Frame Grid.Column="1"
+                                                   CornerRadius="16" 
+                                                   Padding="16" 
+                                                   BackgroundColor="#f9fafb" 
+                                                   BorderColor="#e5e7eb" 
+                                                   HasShadow="False">
+                                                <StackLayout Orientation="Horizontal" Spacing="12">
+                                                    <Frame WidthRequest="44" 
+                                                           HeightRequest="44" 
+                                                           CornerRadius="22" 
+                                                           BackgroundColor="#dbeafe" 
+                                                           BorderColor="#bfdbfe" 
+                                                           HasShadow="False"
+                                                           Padding="0"
+                                                           VerticalOptions="Center">
+                                                        <Label Text="💰" 
+                                                               FontSize="22" 
+                                                               HorizontalTextAlignment="Center" 
+                                                               VerticalTextAlignment="Center" />
+                                                    </Frame>
+                                                    <VerticalStackLayout Spacing="5" VerticalOptions="Center">
+                                                        <Label Text="Вход" 
+                                                               FontSize="11" 
+                                                               TextColor="#9ca3af"
+                                                               Margin="0,0,0,0" />
+                                                        <Label Text="{Binding IsPaid, StringFormat='{0:Платный;Бесплатный}'}" 
+                                                               FontSize="14" 
+                                                               FontAttributes="Bold" 
+                                                               TextColor="#111827"
+                                                               Margin="0,0,0,0" />
+                                                    </VerticalStackLayout>
+                                                </StackLayout>
+                                            </Frame>
+                                        </Grid>
+                                        
+                                        <StackLayout Orientation="Horizontal" 
+                                                   Spacing="8"
+                                                   Margin="0,0,0,0">
+                                            <Frame IsVisible="{Binding HasLift}"
+                                                   Padding="12,8" 
+                                                   CornerRadius="12" 
+                                                   BackgroundColor="#ecfdf5" 
+                                                   BorderColor="#a7f3d0" 
+                                                   HasShadow="False"
+                                                   Margin="0,0,0,0">
+                                                <StackLayout Orientation="Horizontal" Spacing="6">
+                                                    <Label Text="🛗" FontSize="15" VerticalOptions="Center" />
+                                                    <Label Text="Подъемник" 
+                                                           FontSize="12" 
+                                                           FontAttributes="Bold" 
+                                                           TextColor="#166534"
+                                                           VerticalOptions="Center" />
+                                                </StackLayout>
+                                            </Frame>
+                                            <Frame IsVisible="{Binding HasLighting}"
+                                                   Padding="12,8" 
+                                                   CornerRadius="12" 
+                                                   BackgroundColor="#fef3c7" 
+                                                   BorderColor="#fde68a" 
+                                                   HasShadow="False"
+                                                   Margin="0,0,0,0">
+                                                <StackLayout Orientation="Horizontal" Spacing="6">
+                                                    <Label Text="💡" FontSize="15" VerticalOptions="Center" />
+                                                    <Label Text="Освещение" 
+                                                           FontSize="12" 
+                                                           FontAttributes="Bold" 
+                                                           TextColor="#92400e"
+                                                           VerticalOptions="Center" />
+                                                </StackLayout>
+                                            </Frame>
+                                            <Frame IsVisible="{Binding Rentals, Converter={StaticResource IsNotEmptyConverter}}"
+                                                   Padding="12,8" 
+                                                   CornerRadius="12" 
+                                                   BackgroundColor="#eff6ff" 
+                                                   BorderColor="#bfdbfe" 
+                                                   HasShadow="False"
+                                                   Margin="0,0,0,0">
+                                                <StackLayout Orientation="Horizontal" Spacing="6">
+                                                    <Label Text="🎿" FontSize="15" VerticalOptions="Center" />
+                                                    <Label Text="Прокат" 
+                                                           FontSize="12" 
+                                                           FontAttributes="Bold" 
+                                                           TextColor="#1e40af"
+                                                           VerticalOptions="Center" />
+                                                </StackLayout>
+                                            </Frame>
+                                        </StackLayout>
+                                    </VerticalStackLayout>
+                                    
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+                                        <Button Text="🗺️ На карте" 
+                                                Grid.Column="0"
+                                                HeightRequest="54" 
+                                                CornerRadius="20" 
+                                                BackgroundColor="#f0f9ff" 
+                                                TextColor="#135bec" 
+                                                FontSize="15"
+                                                FontAttributes="Bold"
+                                                Clicked="OnShowOnMap" />
+                                        <Button Text="Подробнее" 
+                                                Grid.Column="1"
+                                                HeightRequest="54" 
+                                                CornerRadius="20" 
+                                                BackgroundColor="#135bec" 
+                                                TextColor="White" 
+                                                FontSize="15"
+                                                FontAttributes="Bold"
+                                                Clicked="OnOpenLocation" />
+                                    </Grid>
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <Frame BackgroundColor="#ffffff" 
+                Padding="0" 
+                CornerRadius="32,32,0,0" 
+                HasShadow="True" 
+                BorderColor="#e5e7eb" 
+                VerticalOptions="End" 
+                HeightRequest="85">
+            <Grid ColumnDefinitions="*,*,*" Padding="0,12,0,8" RowSpacing="0">
+                <StackLayout Grid.Column="0" 
+                            Spacing="6" 
+                            HorizontalOptions="Center" 
+                            VerticalOptions="Center"
+                            BackgroundColor="Transparent">
+                    <Frame WidthRequest="56" 
+                           HeightRequest="56" 
+                           CornerRadius="28" 
+                           BackgroundColor="#eff6ff" 
+                           BorderColor="#bfdbfe" 
+                           HasShadow="True" 
+                           Padding="0" 
+                           InputTransparent="True" 
+                           HorizontalOptions="Center">
+                        <Label Text="🗺️" 
+                               FontSize="30" 
+                               HorizontalTextAlignment="Center" 
+                               VerticalTextAlignment="Center" 
+                               TextColor="#135bec" 
+                               InputTransparent="True" />
+                    </Frame>
+                    <Label Text="Главная" 
+                           FontSize="12" 
+                           FontAttributes="Bold" 
+                           HorizontalTextAlignment="Center" 
+                           TextColor="#135bec" 
+                           InputTransparent="True" />
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeClicked" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+                <StackLayout Grid.Column="1" 
+                            Spacing="6" 
+                            HorizontalOptions="Center" 
+                            VerticalOptions="Center"
+                            BackgroundColor="Transparent">
+                    <Frame WidthRequest="56" 
+                           HeightRequest="56" 
+                           CornerRadius="28" 
+                           BackgroundColor="#fef2f2" 
+                           BorderColor="#fecaca" 
+                           HasShadow="True" 
+                           Padding="0" 
+                           InputTransparent="True" 
+                           HorizontalOptions="Center">
+                        <Label Text="❤️" 
+                               FontSize="30" 
+                               HorizontalTextAlignment="Center" 
+                               VerticalTextAlignment="Center" 
+                               TextColor="#ef4444" 
+                               InputTransparent="True" />
+                    </Frame>
+                    <Label Text="Избранное" 
+                           FontSize="12" 
+                           HorizontalTextAlignment="Center" 
+                           TextColor="#6b7280" 
+                           InputTransparent="True" />
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFavoritesClicked" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+                <StackLayout Grid.Column="2" 
+                            Spacing="6" 
+                            HorizontalOptions="Center" 
+                            VerticalOptions="Center"
+                            BackgroundColor="Transparent">
+                    <Frame WidthRequest="56" 
+                           HeightRequest="56" 
+                           CornerRadius="28" 
+                           BackgroundColor="#f9fafb" 
+                           BorderColor="#e5e7eb" 
+                           HasShadow="True" 
+                           Padding="0" 
+                           InputTransparent="True" 
+                           HorizontalOptions="Center">
+                        <Label Text="👤" 
+                               FontSize="30" 
+                               HorizontalTextAlignment="Center" 
+                               VerticalTextAlignment="Center" 
+                               TextColor="#6b7280" 
+                               InputTransparent="True" />
+                    </Frame>
+                    <Label Text="Профиль" 
+                           FontSize="12" 
+                           HorizontalTextAlignment="Center" 
+                           TextColor="#6b7280" 
+                           InputTransparent="True" />
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProfileClicked" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+            </Grid>
+        </Frame>
+    </Grid>
+</ContentPage>

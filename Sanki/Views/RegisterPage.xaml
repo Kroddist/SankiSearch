@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Sanki.ViewModels"
+             x:Class="Sanki.Views.RegisterPage"
+             x:DataType="viewmodels:RegisterViewModel"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             Title="Регистрация">
+    <Grid>
+        <Ellipse Fill="#33135bec" WidthRequest="200" HeightRequest="200" HorizontalOptions="End" VerticalOptions="Start" Margin="0,-60,-60,0" />
+        <Ellipse Fill="#223b82f6" WidthRequest="180" HeightRequest="180" HorizontalOptions="Start" VerticalOptions="End" Margin="-40,0,0,-40" />
+        <ScrollView>
+            <VerticalStackLayout Spacing="24" Padding="24,40,24,24">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Button Text="⬅️" 
+                            BackgroundColor="Transparent" 
+                            TextColor="{StaticResource PrimaryText}" 
+                            Clicked="OnBack" />
+                    <Label Grid.Column="1" 
+                           Text="Регистрация" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource PrimaryText}"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Grid>
+                <Frame IsVisible="{Binding HasError}" 
+                       BackgroundColor="#fee2e2" 
+                       BorderColor="#ef4444" 
+                       CornerRadius="16" 
+                       Padding="16"
+                       Margin="0,0,0,8"
+                       HasShadow="False">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="⚠️" FontSize="20" VerticalTextAlignment="Center" />
+                        <Label Text="{Binding ErrorMessage}" 
+                               TextColor="#dc2626" 
+                               FontSize="15"
+                               VerticalTextAlignment="Center"
+                               LineBreakMode="WordWrap" />
+                    </HorizontalStackLayout>
+                </Frame>
+                <Frame BackgroundColor="White" 
+                       CornerRadius="28" 
+                       Padding="28" 
+                       HasShadow="True"
+                       BorderColor="#e5e7eb">
+                    <VerticalStackLayout Spacing="20">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Имя" FontSize="16" TextColor="{StaticResource PrimaryText}" FontAttributes="Bold" />
+                            <Frame CornerRadius="18" Padding="0" BackgroundColor="#f9fafb" BorderColor="#e5e7eb" HasShadow="False">
+                                <Entry Text="{Binding Name}" 
+                                       Placeholder="Введите ваше имя"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="{StaticResource PrimaryText}"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="56"
+                                       Margin="18,0"
+                                       FontSize="16" />
+                            </Frame>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Email (необязательно)" FontSize="16" TextColor="{StaticResource PrimaryText}" FontAttributes="Bold" />
+                            <Frame CornerRadius="18" Padding="0" BackgroundColor="#f9fafb" BorderColor="#e5e7eb" HasShadow="False">
+                                <Entry Text="{Binding Email}" 
+                                       Placeholder="example@mail.com"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="{StaticResource PrimaryText}"
+                                       Keyboard="Email"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="56"
+                                       Margin="18,0"
+                                       FontSize="16" />
+                            </Frame>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Телефон (необязательно)" FontSize="16" TextColor="{StaticResource PrimaryText}" FontAttributes="Bold" />
+                            <Frame CornerRadius="18" Padding="0" BackgroundColor="#f9fafb" BorderColor="#e5e7eb" HasShadow="False">
+                                <Entry Text="{Binding Phone}" 
+                                       Placeholder="+79001234567"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="{StaticResource PrimaryText}"
+                                       Keyboard="Telephone"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="56"
+                                       Margin="18,0"
+                                       FontSize="16" />
+                            </Frame>
+                        </VerticalStackLayout>
+                        <Label Text="Укажите хотя бы email или телефон" 
+                               FontSize="13" 
+                               TextColor="{StaticResource SecondaryText}" 
+                               Margin="0,-4,0,0" />
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Пароль" FontSize="16" TextColor="{StaticResource PrimaryText}" FontAttributes="Bold" />
+                            <Frame CornerRadius="18" Padding="0" BackgroundColor="#f9fafb" BorderColor="#e5e7eb" HasShadow="False">
+                                <Entry Text="{Binding Password}" 
+                                       Placeholder="Минимум 6 символов"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="{StaticResource PrimaryText}"
+                                       IsPassword="True"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="56"
+                                       Margin="18,0"
+                                       FontSize="16" />
+                            </Frame>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Подтвердите пароль" FontSize="16" TextColor="{StaticResource PrimaryText}" FontAttributes="Bold" />
+                            <Frame CornerRadius="18" Padding="0" BackgroundColor="#f9fafb" BorderColor="#e5e7eb" HasShadow="False">
+                                <Entry Text="{Binding ConfirmPassword}" 
+                                       Placeholder="Повторите пароль"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="{StaticResource PrimaryText}"
+                                       IsPassword="True"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="56"
+                                       Margin="18,0"
+                                       FontSize="16" />
+                            </Frame>
+                        </VerticalStackLayout>
+                        <Button Text="Зарегистрироваться" 
+                                Command="{Binding RegisterCommand}"
+                                BackgroundColor="{StaticResource PrimaryColor}"
+                                TextColor="White"
+                                CornerRadius="18"
+                                HeightRequest="56"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                Margin="0,12,0,0"
+                                IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
+                        <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                                         IsVisible="{Binding IsLoading}"
+                                         Color="{StaticResource PrimaryColor}"
+                                         HorizontalOptions="Center"
+                                         HeightRequest="40"
+                                         WidthRequest="40" />
+                    </VerticalStackLayout>
+                </Frame>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <Label Text="Уже есть аккаунт?" FontSize="14" TextColor="{StaticResource SecondaryText}" />
+                    <Label Text="Войти" 
+                           FontSize="14" 
+                           TextColor="{StaticResource PrimaryColor}"
+                           FontAttributes="Bold">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackToLoginCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

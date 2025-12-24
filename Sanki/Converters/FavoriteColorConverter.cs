@@ -1,0 +1,17 @@
+﻿using System.Globalization;
+namespace Sanki.Converters;
+public class FavoriteColorConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is bool isFavorite)
+        {
+            return isFavorite ? "#ef4444" : "#9ca3af";
+        }
+        return "#9ca3af";
+    }
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}

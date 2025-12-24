@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Sanki.ViewModels"
+             x:Class="Sanki.Views.ProfilePage"
+             x:DataType="viewmodels:ProfileViewModel"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             Title="Профиль">
+    <ScrollView>
+        <VerticalStackLayout Spacing="12" Padding="16,24">
+            <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+                <Button Text="⬅️" BackgroundColor="Transparent" TextColor="{StaticResource PrimaryText}" Clicked="OnBack" />
+                <Label Grid.Column="1" Text="Профиль" HorizontalTextAlignment="Center" FontAttributes="Bold" FontSize="20" />
+                <Button Grid.Column="2" 
+                        Text="Изм." 
+                        BackgroundColor="Transparent" 
+                        TextColor="{StaticResource PrimaryColor}"
+                        Command="{Binding EditProfileCommand}" />
+            </Grid>
+            <VerticalStackLayout Spacing="16" HorizontalOptions="Center" Margin="0,12">
+                <Frame WidthRequest="140" HeightRequest="140" CornerRadius="70" HasShadow="True" Padding="4" BorderColor="White" BackgroundColor="White">
+                    <Image Source="{Binding UserAvatar}" 
+                           Aspect="AspectFill" />
+                </Frame>
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="{Binding UserName}" FontAttributes="Bold" FontSize="26" HorizontalTextAlignment="Center" TextColor="{StaticResource PrimaryText}" />
+                    <Label Text="{Binding UserEmail}" TextColor="{StaticResource SecondaryText}" HorizontalTextAlignment="Center" FontSize="15" />
+                    <Label Text="{Binding MemberSince}" TextColor="{StaticResource SecondaryText}" FontSize="13" HorizontalTextAlignment="Center" Margin="0,4,0,0" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14" Padding="0,24">
+                <Frame CornerRadius="28" Padding="24,20" HasShadow="True" BackgroundColor="White" BorderColor="#e5e7eb">
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="{Binding VisitedLocationsCount}" FontAttributes="Bold" FontSize="32" TextColor="{StaticResource PrimaryColor}" />
+                        <Label Text="Курорты" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource SecondaryText}" />
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame CornerRadius="28" Padding="24,20" HasShadow="True" BackgroundColor="White" BorderColor="#e5e7eb" Grid.Column="1">
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="{Binding ReviewsCount}" FontAttributes="Bold" FontSize="32" TextColor="{StaticResource PrimaryColor}" />
+                        <Label Text="Отзывы" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource SecondaryText}" />
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame CornerRadius="28" Padding="24,20" HasShadow="True" BackgroundColor="White" BorderColor="#e5e7eb" Grid.Column="2">
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="{Binding PhotosCount}" FontAttributes="Bold" FontSize="32" TextColor="{StaticResource PrimaryColor}" />
+                        <Label Text="Фото" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource SecondaryText}" />
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+            <Label Text="Активность" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource SecondaryText}" Margin="0,8,0,8" />
+            <Frame CornerRadius="20" HasShadow="True" BackgroundColor="White" Padding="0">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ReviewHistoryCommand}" />
+                </Frame.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*" Padding="18">
+                    <Frame WidthRequest="48" HeightRequest="48" CornerRadius="24" BackgroundColor="#dbeafe" HasShadow="False">
+                        <Label Text="📜" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Frame>
+                    <Grid Grid.Column="1" ColumnDefinitions="*,Auto" VerticalOptions="Center" Margin="12,0,0,0">
+                        <Label Text="История отзывов" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource PrimaryText}" />
+                        <Label Grid.Column="1" Text="➡️" TextColor="#9ca3af" FontSize="18" VerticalTextAlignment="Center" />
+                    </Grid>
+                </Grid>
+            </Frame>
+            <Label Text="Настройки" FontAttributes="Bold" FontSize="16" TextColor="{StaticResource SecondaryText}" Margin="0,16,0,12" />
+            <Frame CornerRadius="28" HasShadow="True" BackgroundColor="White" Padding="0" BorderColor="#e5e7eb">
+                <VerticalStackLayout Spacing="0">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="22" ColumnSpacing="18">
+                        <Frame WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#fff7ed" BorderColor="#fed7aa" HasShadow="False">
+                            <Label Text="🔔" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Frame>
+                        <Label Grid.Column="1" Text="Уведомления" FontSize="18" FontAttributes="Bold" VerticalTextAlignment="Center" TextColor="{StaticResource PrimaryText}" />
+                        <Switch Grid.Column="2" 
+                                IsToggled="{Binding NotificationsEnabled}" 
+                                OnColor="{StaticResource PrimaryColor}" 
+                                ThumbColor="White"
+                                VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#e5e7eb" Margin="22,0" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="22" ColumnSpacing="18">
+                        <Frame WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#eef2ff" BorderColor="#c7d2fe" HasShadow="False">
+                            <Label Text="🌙" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Frame>
+                        <Label Grid.Column="1" Text="Тема" FontSize="18" FontAttributes="Bold" VerticalTextAlignment="Center" TextColor="{StaticResource PrimaryText}" />
+                        <Frame Grid.Column="2" Padding="6" CornerRadius="16" BackgroundColor="#f3f4f6" HasShadow="False" BorderColor="#e5e7eb">
+                            <Grid ColumnDefinitions="Auto,Auto">
+                                <Button x:Name="LightThemeButton"
+                                        Text="Светлая" 
+                                        BackgroundColor="White" 
+                                        CornerRadius="12" 
+                                        TextColor="{StaticResource PrimaryText}" 
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        Padding="20,12"
+                                        HeightRequest="44"
+                                        Clicked="OnThemeToggle" />
+                                <Button x:Name="DarkThemeButton"
+                                        Grid.Column="1" 
+                                        Text="Тёмная" 
+                                        BackgroundColor="Transparent" 
+                                        CornerRadius="12" 
+                                        TextColor="{StaticResource SecondaryText}" 
+                                        FontSize="14"
+                                        Padding="20,12"
+                                        HeightRequest="44"
+                                        Clicked="OnThemeToggle" />
+                            </Grid>
+                        </Frame>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#e5e7eb" Margin="22,0" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="22" ColumnSpacing="18">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding PrivacyCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Frame WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#ecfdf3" BorderColor="#a7f3d0" HasShadow="False">
+                            <Label Text="🔒" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Frame>
+                        <Grid Grid.Column="1" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Label Text="Конфиденциальность" FontSize="18" FontAttributes="Bold" VerticalTextAlignment="Center" TextColor="{StaticResource PrimaryText}" />
+                            <Label Grid.Column="1" Text="➡️" TextColor="#9ca3af" FontSize="22" VerticalTextAlignment="Center" />
+                        </Grid>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame BackgroundColor="White" 
+                    BorderColor="#fee2e2" 
+                    CornerRadius="24" 
+                    Padding="0"
+                    HasShadow="True"
+                    Margin="0,20,0,0">
+                <Button Text="Выйти" 
+                        TextColor="#ef4444" 
+                        BackgroundColor="Transparent" 
+                        CornerRadius="24" 
+                        HeightRequest="56"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        Command="{Binding LogoutCommand}" />
+            </Frame>
+            <Label Text="Sanki v2.4.0 (Build 1042)" HorizontalTextAlignment="Center" TextColor="#9ca3af" FontSize="13" Margin="0,16,0,0" />
+            <BoxView HeightRequest="16" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
